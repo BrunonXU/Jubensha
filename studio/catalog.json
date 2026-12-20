@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "project": "雾港电台",
+  "default_scene": "film/rain.blend",
+  "fps": 24,
+  "units": "metres",
+  "up": "Z",
+  "modules": {
+    "paper_crane": {
+      "files": [
+        "studio/library/paper_crane.py"
+      ],
+      "scope": "library"
+    },
+    "surfaces": {
+      "files": [
+        "studio/materials/garden.py"
+      ]
+    },
+    "motion": {
+      "files": [
+        "studio/animation/swing.py"
+      ]
+    },
+    "cinematography": {
+      "files": [
+        "studio/cameras/sequence.py"
+      ],
+      "uses": [
+        "motion"
+      ]
+    },
+    "lighting": {
+      "files": [
+        "studio/lighting/garden_lights.py"
+      ],
+      "uses": [
+        "motion"
+      ]
+    },
+    "world": {
+      "files": [
+        "film/stage.py"
+      ],
+      "uses": [
+        "paper_crane",
+        "surfaces",
+        "lighting",
+        "motion",
+        "cinematography"
+      ]
+    },
+    "blender_builder": {
+      "files": [
+        "film/build.py"
+      ],
+      "uses": [
+        "world"
+      ]
+    },
+    "editable_scene": {
+      "files": [
+        "film/rain.blend"
+      ],
+      "scope": "saved-snapshot"
+    },
+    "cycles_preview": {
+      "files": [
+        "pipeline/blender_job.py",
+        "pipeline/budget.json",
+        "pipeline/machine.py"
+      ],
+      "uses": [
+        "editable_scene"
+      ]
+    },
+    "grade": {
+      "files": [
+        "studio/post/finish.py"
+      ]
+    },
+    "gl_reference": {
+      "files": [
+        "film/render.py"
+      ],
+      "uses": [
+        "world",
+        "grade"
+      ]
+    },
+    "picture_master": {
+      "files": [
+        "film/rain-silent.mp4"
+      ],
+      "scope": "saved-snapshot"
+    },
+    "sound": {
+      "files": [
+        "audio.js",
+        "film/mix.cjs"
+      ]
+    },
+    "song_cuts": {
+      "files": [
+        "studio/sound/JVKE-intro-000-003.wav",
+        "studio/sound/JVKE-127-140.wav"
+      ],
+      "scope": "private"
+    },
+    "rain_edit": {
+      "files": [
+        "等雨停-雨声版.mp4"
+      ],
+      "uses": [
+        "picture_master",
+        "sound"
+      ]
+    },
+    "temp_music_edit": {
+      "files": [
+        "等雨停-JVKE试剪.mp4",
+        "studio/sound/cue.js"
+      ],
+      "uses": [
+        "picture_master",
+        "sound",
+        "song_cuts"
+      ],
+      "scope": "private"
+    },
+    "illustrations": {
+      "files": [
+        "assets/rain.png",
+        "assets/studio.png",
+        "assets/prompts.md"
+      ]
+    },
+    "research": {
+      "files": [
+        "story.html"
+      ],
+      "scope": "private"
+    },
+    "desktop": {
+      "files": [
+        "index.html",
+        "radio.js",
+        "radio.css",
+        "music.js",
+        "music.css"
+      ],
+      "uses": [
+        "illustrations",
+        "temp_music_edit",
+        "research"
+      ]
+    }
+  }
+}

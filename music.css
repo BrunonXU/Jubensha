@@ -1,0 +1,46 @@
+.mr-mix {
+  color: #f3eee1;
+  font: 14px/1.65 system-ui, "Microsoft YaHei", sans-serif;
+  --mr-line: rgba(172,201,213,.28);
+  --mr-dim: #aec1cb;
+}
+.mr-mix [hidden] { display: none !important }
+.mr-modes {display:flex;gap:10px;margin-bottom:12px}
+.mr-modes button {color:#c8d7dd;border:1px solid #839ba655;border-radius:3px;padding:7px 16px}
+.mr-modes button[aria-pressed=true] {color:#ffd9bc;border-color:#d17760;background:#dc503624}
+.mr-files {color:#aac0ca}
+.mr-mix button { cursor: pointer; white-space: nowrap }
+.mr-mix button:disabled { cursor: default; opacity: .45 }
+.mr-mix button:not(.primary):hover:not(:disabled), .mr-mix a:hover { color: #fff }
+.mr-head, .mr-times { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.mr-head { min-height: 36px; margin-bottom: 8px }
+.mr-head strong { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; font-weight: 500; letter-spacing: .04em }
+.mr-mix #mr-clear { font-size: 13px; color: var(--mr-dim); padding: 7px 0 7px 6px }
+.mr-wave {
+  height: 70px;
+  position: relative;
+  background: #091b25;
+  border-block: 1px solid var(--mr-line);
+}
+.mr-wave svg { width: 100%; height: 100%; display: block; stroke: #9bb2be; stroke-width: 1.7; fill: none }
+.mr-wave #mr-window { position: absolute; inset-block: 0; background: #d5483540; border-inline: 1px solid #ee745f; box-sizing: border-box }
+.mr-wave #mr-cursor { position: absolute; inset-block: 0; width: 2px; background: #fff4d8; box-shadow: 0 0 6px #fff4d875 }
+.mr-wave input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize }
+.mr-wave input:disabled { cursor: default }
+.mr-wave:focus-within { outline: 1px solid #ffcc9b; outline-offset: 2px }
+.mr-times { color: var(--mr-dim); margin-top: 7px; font: 12px/1.5 Consolas, monospace }
+.mr-times output { color: #efae97 }
+.mr-mix #mr-adjust { display: flex; gap: 8px; margin-top: 12px }
+.mr-mix #mr-adjust button { border: 1px solid var(--mr-line); height: 36px; color: #c6d7df; padding: 0 12px; font-size: 13px }
+.mr-mix #mr-adjust #mr-reset { margin-left: auto }
+.mr-actions { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; margin-top: 18px }
+.mr-actions button { display: flex; align-items: center; justify-content: center; min-width: 0; height: 48px; padding: 0 6px; font-size: 14px }
+.mr-actions #mr-choose { border: 1px solid #82949c; letter-spacing: .04em }
+.mr-mix #mr-state:not(:empty) { color: #f1c0a7; margin-top: 10px; font-size: 13px }
+.mr-note { margin-top: 20px; border-top: 1px solid var(--mr-line); padding-top: 14px; line-height: 1.8; font-size: 13px; color: var(--mr-dim) }
+.mr-note a { color: #f4e5d1; text-underline-offset: 4px; text-decoration-color: #839ba6 }
+.mr-note details { margin-top: 8px }
+.mr-note summary { cursor: pointer; color: #f3eee1 }
+.mr-note code { overflow-wrap: anywhere; color: #f1c0a7 }
+.mr-note #mr-command { display: block; margin: 5px 0; user-select: all }
+.mr-wave #mr-intro { position: absolute; inset-block: 0; left: 0; background: #aaebe868 }

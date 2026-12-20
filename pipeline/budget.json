@@ -1,0 +1,30 @@
+{
+  "reserve_ram_mib": 8192,
+  "reserve_vram_mib": 2048,
+  "reserve_disk_mib": 20480,
+  "reserve_system_mib": 8192,
+  "max_task_ram_mib": 12288,
+  "max_task_vram_mib": 4608,
+  "max_preview_frames": 3,
+  "preview_timeout_s": 135,
+  "max_audit_s": 75,
+  "warning_limits": {
+    "objects": 12000,
+    "evaluated_faces": 3000000,
+    "texture_bytes_estimate": 2147483648,
+    "blend_bytes": 536870912,
+    "load_s": 10,
+    "render_s": 45
+  },
+  "growth": {
+    "objects": 25,
+    "evaluated_faces": 5000,
+    "texture_bytes_estimate": 8388608,
+    "blend_bytes": 1048576,
+    "peak_rss_mib": 128,
+    "peak_vram_delta_mib": 128,
+    "load_s": 0.5,
+    "render_s": 1
+  },
+  "growth_percent": 25
+}
