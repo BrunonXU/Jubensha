@@ -37,7 +37,17 @@
 - **历史制作脚本**分属不同试验。实时预览通常需要 Python 3.12、NumPy、Pillow、ModernGL 5.13、glcontext、FFmpeg 与支持相应功能的 GPU。部分脚本还引用 Windows 字体、NVENC、`output/film/renderlibs`、`output/tools/imageio_ffmpeg/binaries`。本地工作缓存含 `.npy`、`.npz` 和中间音画，未打包。运行旧构建脚本前先读其输入和输出路径，防止覆盖现有试验。
 - **回归**在有 Playwright 和 Chrome 的环境执行 `node pipeline/test_desktop.cjs`。它会按实际素材区分工作机和公开目录。Node 与 FFmpeg 可用时，`node film/mix.cjs --rain` 可把网页预览和合成雨声合片。带私用录音的检查仅在原工作机运行。
 
+## 首次移交验收
+
+2026-12-20 已将 150 个文件交给 Git 管理。两个 960×540 的无声预览共约 4.7 MB，逐帧解码得到 384 帧和 240 帧。完整视频留在本机。不同工作副本用以下方式验证过。
+
+- 仅凭 Git 文件打开六个可迁移工程，Blender 4.3 能读到所有引用贴图、场景摄影机与动画。公开版资产检查能解析 25 个文件。
+- 电脑端在 1366×768 的 Chrome 下跑完搜证、重开、定时器、解答、片尾视频和重置。公开版及带私用素材的本机版均通过。公开版控制台可能提示可选的 `studio/sound/cue.js` 不存在，实际播放使用合成雨声。切勿为了消除此提示把私用素材提交进去。
+- 20 项自动测试通过。另验过公开副本用 FFmpeg 生成合成雨声试听版。未做整片重渲。
+
 ## 每轮同步
+
+**仓库采用 Git SHA-256 对象格式。** 新机器直接 `git clone https://github.com/BrunonXU/Jubensha.git`，复用现有仓库时先检查 `git rev-parse --show-object-format` 应返回 `sha256`。提交号为 64 位十六进制。首次建库时默认 SHA-1 仓库与远端不兼容，已用 Git 自带的导出与导入转换，并逐个比对所有文件。以后不要重新初始化本地仓库。
 
 用户指定 [BrunonXU/Jubensha](https://github.com/BrunonXU/Jubensha) 的 `main`。按实际测试结果记录进展。逐项暂存本次审核过的文件，再执行以下检查。
 
@@ -51,4 +61,6 @@ python -B pipeline/check_publish.py
 
 检查脚本只读暂存区，拒绝私人清单中的文件、音频、大视频、工作原件及部分常见凭据。当前两份无声预览各限 5 MiB，普通文件按 12 MiB 检查。这是仓库的保守默认值，经过审查的新增素材可以调整规则。不能只靠脚本判断版权与隐私。
 
-通过检查后写清本轮意图并提交，运行 `git push origin main`。用 `git rev-parse HEAD` 对照 `git ls-remote origin refs/heads/main`，确认一致后再报告成功。禁止强推。遇到由沙盒与桌面账户不同导致的所有者提示，先核实目录确实是这份工程，只给本次 Git 命令指定该目录的 `safe.directory`，避免修改全局信任列表。
+通过检查后写清本轮意图并提交，运行 `git push origin main`。用 `git rev-parse HEAD` 对照 `git ls-remote origin refs/heads/main`，确认一致后再报告成功。禁止强推。
+
+工作机如果提示目录所有者不同，先核实这是本人信任的项目。仅在该目录内使用 PowerShell 的 `git -c "safe.directory=$((Get-Location).Path.Replace('\','/'))" status`，其余命令同理。若 Git 直连超时，可核实系统代理已启用，再按本次命令使用。首次移交未更改全局代理、凭据或 Git 信任列表。
